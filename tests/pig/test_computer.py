@@ -63,9 +63,8 @@ def test_defalt_for_hold_at_is_20(game):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt 10 test false")
 def test_hold_at_10(game, fake_die):
-    strategy = HoldAt(20)
+    strategy = HoldAt(10)
     game.turn_total = 9
     game.die = fake_die(5)
 
