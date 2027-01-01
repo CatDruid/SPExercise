@@ -59,9 +59,37 @@ New to me:
 
 ### What I did
 
+In the Exercise 04 I wrote unit tests for the Pig game. This was mostly an introduction to writing unit tests and the complexity it can bring. Teaching me how to write both normal 
+
+```python
+def test_a_hold_adds_the_turn_total_to_the_score(game):
+    game.die = FakeDie(5)
+
+    game.roll()
+    game.hold()
+
+    assert game.scores["Ada"] == 5
+```
+
+And Parameterized Tests
+
+```python
+@pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+    game.die = FakeDie(value)
+
+    game.roll()
+
+    assert game.turn_total == value
+```
+
 ### An open question
 
+- The tests failed to find the bug, questioning the model painted by professionals using TTD.
+
 ### What I think now
+
+I think that the tests can be useful while developing code but actually writing the tests seem like it would bog down the speed of production. Maybe an LLM would be useful for writing theise tests? They could easily be double checked by a human in no time so my fear of accidentaly implementing errors in production tests using an LLM would be minimal.
 
 ## 4 TDD
 
