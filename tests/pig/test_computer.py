@@ -7,7 +7,7 @@
 # [x] 3. HoldAt(20) rolls when the turn total is 19, and holds at 25
 # [x] 4. the limit is 20 by default
 # [x] 5. the limit can be chosen: HoldAt(10) holds at 10
-# [ ] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
+# [x] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
 # [ ] 7. rolls when holding is one short of winning: score 95, turn total 4 play_turn
 # [ ] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
 # [ ] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
@@ -75,7 +75,6 @@ def test_hold_at_10(game, fake_die):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt does not take goal into account")
 def test_hold_under_limit_at_score_goal(game, fake_die):
     strategy = HoldAt(20)
     game.goal = 100
