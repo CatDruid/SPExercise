@@ -6,6 +6,4 @@ class HoldAt:
         self.limit = limit
 
     def wants_to_roll(self, game):
-        if game.turn_total >= self.limit:
-            return False
-        return True
+        return not game.turn_total >= self.limit
