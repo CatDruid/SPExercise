@@ -56,7 +56,6 @@ def test_hold_at_20_rolls_when_the_turn_total_is_19_hold_at_25(game, fake_die):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt has no default")
 def test_defalt_for_hold_at_is_20(game):
     strategy = HoldAt()
     game.turn_total = 20
